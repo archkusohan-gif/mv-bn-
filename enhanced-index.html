@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh SDG Coastal Transformation Dashboard | ShapeSpire Organisation</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Interactive research dashboard showcasing comprehensive SDG framework for Bangladesh's coastal belt transformation. Explore data on 35,000+ workers, climate resilience, and sustainable development.">
+    <meta name="keywords" content="Bangladesh SDG, coastal development, climate resilience, sustainable development, Dublar Char, mangrove restoration">
+    <meta name="author" content="Architect Md. Sohanujjaman Sohan, ShapeSpire Organisation">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Bangladesh SDG Coastal Transformation Dashboard">
+    <meta property="og:description" content="First comprehensive framework integrating all 17 SDGs for coastal community transformation">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shapespire.org/bangladesh-sdg-dashboard">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="enhanced-style.css">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="enhanced-app.js" as="script">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="loading-content">
+                <h3>Bangladesh SDG Dashboard</h3>
+                <p id="loadingText">Initializing comprehensive coastal transformation data...</p>
+                <div class="loading-progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skip to Main Content (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🌊</div>
+                <div class="logo-text">
+                    <h1>Bangladesh SDG Dashboard</h1>
+                    <p class="logo-subtitle">Coastal Transformation Research</p>
+                </div>
+            </div>
+            
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="nav-btn active" data-section="dashboard" aria-describedby="nav-dashboard-desc">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-section="charts" aria-describedby="nav-charts-desc">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-btn" data-section="tables" aria-describedby="nav-tables-desc">
+                    <i class="fas fa-table" aria-hidden="true"></i>
+                    <span>Data Tables</span>
+                </button>
+                <button class="nav-btn" data-section="analysis" aria-describedby="nav-analysis-desc">
+                    <i class="fas fa-microscope" aria-hidden="true"></i>
+                    <span>Analysis</span>
+                </button>
+                <button class="nav-btn" data-section="export" aria-describedby="nav-export-desc">
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    <span>Export</span>
+                </button>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- User Actions -->
+            <div class="header-actions">
+                <button class="btn btn--outline btn--sm" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="btn btn--outline btn--sm" onclick="openHelpModal()" aria-label="Open help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Screen Reader Navigation Descriptions -->
+        <div class="sr-only">
+            <p id="nav-dashboard-desc">View comprehensive overview and key metrics</p>
+            <p id="nav-charts-desc">Explore interactive data visualizations</p>
+            <p id="nav-tables-desc">Browse detailed data tables</p>
+            <p id="nav-analysis-desc">Generate custom analysis and insights</p>
+            <p id="nav-export-desc">Download and export research data</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" role="complementary" aria-label="Filters and search">
+            <div class="sidebar-content">
+                <div class="search-section">
+                    <h3><i class="fas fa-search"></i>Global Search</h3>
+                    <div class="search-wrapper">
+                        <input type="text" id="globalSearch" class="search-input" 
+                               placeholder="Search across all data..." 
+                               aria-label="Global search input">
+                        <button class="search-clear" onclick="clearGlobalSearch()" aria-label="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3><i class="fas fa-filter"></i>Smart Filters</h3>
+                    
+                    <!-- Quick Filters -->
+                    <div class="filter-group">
+                        <h4>Quick Filters</h4>
+                        <div class="quick-filters">
+                            <button class="filter-chip active" data-filter="all">All Data</button>
+                            <button class="filter-chip" data-filter="high-risk">High Risk</button>
+                            <button class="filter-chip" data-filter="economic">Economic Focus</button>
+                            <button class="filter-chip" data-filter="climate">Climate Impact</button>
+                        </div>
+                    </div>
+
+                    <!-- Region Filter -->
+                    <div class="filter-group">
+                        <label for="regionFilter" class="form-label">Region</label>
+                        <select id="regionFilter" class="form-control">
+                            <option value="">All Regions</option>
+                            <option value="dublar-char">Dublar Char Core</option>
+                            <option value="northern">Northern Settlement</option>
+                            <option value="southern">Southern Camp</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Range Filter -->
+                    <div class="filter-group">
+                        <label for="timeRangeFilter" class="form-label">Time Period</label>
+                        <select id="timeRangeFilter" class="form-control">
+                            <option value="all">All Time</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="seasonal">Seasonal Only</option>
+                        </select>
+                    </div>
+
+                    <!-- SDG Filter -->
+                    <div class="filter-group">
+                        <label for="sdgFilter" class="form-label">SDG Goals</label>
+                        <select id="sdgFilter" class="form-control">
+                            <option value="">All SDGs</option>
+                            <option value="1">SDG 1: No Poverty</option>
+                            <option value="5">SDG 5: Gender Equality</option>
+                            <option value="13">SDG 13: Climate Action</option>
+                            <option value="14">SDG 14: Life Below Water</option>
+                        </select>
+                    </div>
+
+                    <!-- Advanced Filters -->
+                    <div class="filter-group advanced-filters">
+                        <button class="btn btn--outline btn--sm" onclick="toggleAdvancedFilters()">
+                            <i class="fas fa-cog"></i> Advanced Filters
+                        </button>
+                        <div id="advancedFiltersPanel" class="advanced-panel hidden">
+                            <div class="filter-row">
+                                <label>Income Range (৳)</label>
+                                <div class="range-inputs">
+                                    <input type="number" placeholder="Min" id="incomeMin">
+                                    <input type="number" placeholder="Max" id="incomeMax">
+                                </div>
+                            </div>
+                            <div class="filter-row">
+                                <label>Risk Level</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="low"> Low</label>
+                                    <label><input type="checkbox" value="medium"> Medium</label>
+                                    <label><input type="checkbox" value="high"> High</label>
+                                    <label><input type="checkbox" value="critical"> Critical</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="filter-actions">
+                        <button class="btn btn--primary btn--sm" onclick="applyFilters()">
+                            <i class="fas fa-check"></i> Apply Filters
+                        </button>
+                        <button class="btn btn--secondary btn--sm" onclick="clearAllFilters()">
+                            <i class="fas fa-times"></i> Clear All
+                        </button>
+                        <button class="btn btn--outline btn--sm" onclick="saveFilterSet()">
+                            <i class="fas fa-save"></i> Save Set
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Saved Views -->
+                <div class="saved-views">
+                    <h3><i class="fas fa-bookmark"></i>Saved Views</h3>
+                    <div class="saved-views-list">
+                        <button class="saved-view-item" onclick="loadSavedView('economic-focus')">
+                            <span>Economic Analysis</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                        <button class="saved-view-item" onclick="loadSavedView('climate-risk')">
+                            <span>Climate Vulnerability</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                        <button class="saved-view-item" onclick="loadSavedView('sdg-progress')">
+                            <span>SDG Progress</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content" role="main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active" aria-labelledby="dashboard-heading">
+                <div class="section-header">
+                    <h2 id="dashboard-heading">Research Dashboard Overview</h2>
+                    <p>Comprehensive analysis of Bangladesh's sustainable development initiatives in coastal communities</p>
+                    <div class="header-metrics">
+                        <span class="metric">
+                            <i class="fas fa-database"></i>
+                            <strong>15,847</strong> Data Points
+                        </span>
+                        <span class="metric">
+                            <i class="fas fa-users"></i>
+                            <strong>300</strong> Survey Respondents
+                        </span>
+                        <span class="metric">
+                            <i class="fas fa-calendar"></i>
+                            <strong>Oct 2024 - Aug 2025</strong> Research Period
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary Statistics -->
+                <div class="summary-grid" role="region" aria-label="Key performance indicators">
+                    <!-- Cards will be dynamically generated -->
+                </div>
+
+                <!-- Key Insights -->
+                <div class="insights-section">
+                    <h3>Key Research Insights</h3>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <div class="insight-icon">🎯</div>
+                            <h4>First Comprehensive SDG Integration</h4>
+                            <p>This research presents the world's first framework integrating all 17 SDGs through a single coastal intervention.</p>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">⚡</div>
+                            <h4>116.9% Return on Investment</h4>
+                            <p>Economic modeling demonstrates strong financial viability with 2.4:1 social return ratio over 20 years.</p>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">🌱</div>
+                            <h4>8,000 Tons CO₂ Offset Annually</h4>
+                            <p>Environmental restoration targets include massive carbon sequestration through mangrove reforestation.</p>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">👥</div>
+                            <h4>570M People Global Impact Potential</h4>
+                            <p>Scalable model applicable to climate-vulnerable coastal areas across 100+ developing nations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Income Distribution by Worker Category</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action" onclick="fullscreenChart('incomeChart')" aria-label="Fullscreen chart">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button class="chart-action" onclick="exportChart('incomeChart')" aria-label="Export chart">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="incomeChart" aria-label="Income distribution chart showing worker categories"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <p><strong>Key Finding:</strong> 28.57% of boat owners fall into low-income categories despite asset ownership, indicating systemic economic challenges.</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Disaster Vulnerability Analysis</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action" onclick="fullscreenChart('vulnerabilityChart')" aria-label="Fullscreen chart">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button class="chart-action" onclick="exportChart('vulnerabilityChart')" aria-label="Export chart">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="vulnerabilityChart" aria-label="Disaster vulnerability pie chart"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <p><strong>Critical Alert:</strong> 77.33% cyclone exposure rate with inadequate shelter capacity for 35,000+ workers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Series Preview -->
+                <div class="time-series-preview">
+                    <h3>Population & Economic Growth Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="timeSeriesChart" aria-label="Time series chart showing growth trends"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Analytics Section -->
+            <section id="charts" class="content-section" aria-labelledby="charts-heading">
+                <div class="section-header">
+                    <h2 id="charts-heading">Advanced Analytics Charts</h2>
+                    <p>Interactive data visualizations with cross-filtering, zoom, and detailed analysis capabilities</p>
+                </div>
+
+                <div class="analytics-controls">
+                    <div class="view-controls">
+                        <button class="btn btn--outline active" data-view="grid">
+                            <i class="fas fa-th"></i> Grid View
+                        </button>
+                        <button class="btn btn--outline" data-view="fullscreen">
+                            <i class="fas fa-expand"></i> Focus Mode
+                        </button>
+                    </div>
+                    <div class="chart-filters">
+                        <select id="chartTimeRange" class="form-control">
+                            <option value="all">All Time Periods</option>
+                            <option value="recent">Recent Data</option>
+                            <option value="historical">Historical Trends</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="charts-grid-advanced">
+                    <div class="chart-card advanced-chart">
+                        <div class="chart-header">
+                            <h3>Fish Processing Rates by Species</h3>
+                            <div class="chart-meta">
+                                <span class="update-time">Last updated: Real-time</span>
+                                <div class="chart-actions">
+                                    <button class="chart-action" onclick="refreshChart('fishProcessingChart')">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                    <button class="chart-action" onclick="configureChart('fishProcessingChart')">
+                                        <i class="fas fa-cog"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="fishProcessingChart" aria-label="Fish processing rates horizontal bar chart"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <div class="insight-item">
+                                <span class="insight-label">Highest Processing:</span>
+                                <span class="insight-value">Loitta (90.0%)</span>
+                            </div>
+                            <div class="insight-item critical">
+                                <span class="insight-label">Critical Risk:</span>
+                                <span class="insight-value">Rupchada (23.33%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card advanced-chart">
+                        <div class="chart-header">
+                            <h3>SDG Progress Framework</h3>
+                            <div class="chart-meta">
+                                <span class="progress-indicator">4 of 17 SDGs Featured</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="sdgRadarChart" aria-label="SDG progress radar chart"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <div class="insight-item">
+                                <span class="insight-label">Best Progress:</span>
+                                <span class="insight-value">Climate Action (85%)</span>
+                            </div>
+                            <div class="insight-item attention">
+                                <span class="insight-label">Needs Focus:</span>
+                                <span class="insight-value">Gender Equality (60%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card advanced-chart full-width">
+                        <div class="chart-header">
+                            <h3>Economic Impact vs Vulnerability Correlation</h3>
+                            <div class="chart-meta">
+                                <span class="correlation-score">Strong Correlation: 0.73</span>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="scatterChart" aria-label="Scatter plot showing economic impact versus vulnerability"></canvas>
+                        </div>
+                        <div class="chart-insights">
+                            <p><strong>Analysis:</strong> Higher vulnerability exposure correlates strongly with increased economic impact, particularly for cyclone and tidal surge events.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Interaction Help -->
+                <div class="chart-help">
+                    <h4>Chart Interactions</h4>
+                    <div class="help-items">
+                        <div class="help-item">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <span>Click and drag to zoom into specific areas</span>
+                        </div>
+                        <div class="help-item">
+                            <i class="fas fa-hand-paper"></i>
+                            <span>Hover over data points for detailed information</span>
+                        </div>
+                        <div class="help-item">
+                            <i class="fas fa-link"></i>
+                            <span>Select data in one chart to filter related charts</span>
+                        </div>
+                        <div class="help-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Double-click to reset zoom and filters</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Data Tables Section -->
+            <section id="tables" class="content-section" aria-labelledby="tables-heading">
+                <div class="section-header">
+                    <h2 id="tables-heading">Smart Data Tables</h2>
+                    <p>Explore detailed datasets with advanced filtering, sorting, and export capabilities</p>
+                </div>
+
+                <div class="table-controls">
+                    <div class="dataset-selector">
+                        <label for="datasetSelect" class="form-label">Dataset:</label>
+                        <select id="datasetSelect" class="form-control">
+                            <option value="fishProcessing">Fish Processing Data</option>
+                            <option value="incomeDistribution">Income Distribution</option>
+                            <option value="disasterVulnerability">Disaster Vulnerability</option>
+                            <option value="sdgFramework">SDG Framework</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-actions">
+                        <button class="btn btn--outline btn--sm" onclick="showColumnManager()">
+                            <i class="fas fa-columns"></i> Columns
+                        </button>
+                        <button class="btn btn--outline btn--sm" onclick="showTableFilters()">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                        <button class="btn btn--primary btn--sm" onclick="showExportOptions()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <div id="tableContainer" class="table-container">
+                        <!-- Table will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="pagination-controls">
+                    <div class="pagination-info">
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <select id="itemsPerPageSelect" class="form-control form-control--sm">
+                            <option value="10">10 per page</option>
+                            <option value="25">25 per page</option>
+                            <option value="50">50 per page</option>
+                            <option value="100">100 per page</option>
+                        </select>
+                    </div>
+                    <div class="pagination-buttons">
+                        <button class="btn btn--outline btn--sm" id="prevPageBtn" onclick="previousPage()">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <button class="btn btn--outline btn--sm" id="nextPageBtn" onclick="nextPage()">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section id="analysis" class="content-section" aria-labelledby="analysis-heading">
+                <div class="section-header">
+                    <h2 id="analysis-heading">Custom Data Analysis</h2>
+                    <p>Generate insights, correlations, and predictive models from the research data</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="analysis-controls">
+                        <h3>Analysis Parameters</h3>
+                        
+                        <div class="form-group">
+                            <label for="analysisType" class="form-label">Analysis Type</label>
+                            <select id="analysisType" class="form-control">
+                                <option value="summary">Summary Statistics</option>
+                                <option value="correlation">Correlation Analysis</option>
+                                <option value="trend">Trend Analysis</option>
+                                <option value="comparison">Comparative Analysis</option>
+                                <option value="predictive">Predictive Modeling</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="analysisDataset" class="form-label">Primary Dataset</label>
+                            <select id="analysisDataset" class="form-control">
+                                <option value="fishProcessing">Fish Processing</option>
+                                <option value="incomeDistribution">Income Distribution</option>
+                                <option value="disasterVulnerability">Disaster Vulnerability</option>
+                                <option value="sdgFramework">SDG Framework</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="analysisVariables" class="form-label">Variables to Analyze</label>
+                            <div class="checkbox-group" id="analysisVariables">
+                                <!-- Variables will be populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="analysisTimeframe" class="form-label">Time Frame</label>
+                            <select id="analysisTimeframe" class="form-control">
+                                <option value="all">All Available Data</option>
+                                <option value="recent">Recent (2024-2025)</option>
+                                <option value="historical">Historical (2020-2023)</option>
+                                <option value="seasonal">Seasonal Patterns</option>
+                            </select>
+                        </div>
+
+                        <div class="analysis-actions">
+                            <button class="btn btn--primary" onclick="runAnalysis()">
+                                <i class="fas fa-play"></i> Run Analysis
+                            </button>
+                            <button class="btn btn--outline" onclick="clearAnalysis()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                            <button class="btn btn--outline" onclick="saveAnalysis()">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="analysis-results">
+                        <div class="results-header">
+                            <h3>Analysis Results</h3>
+                            <div class="results-actions">
+                                <button class="btn btn--outline btn--sm" onclick="exportAnalysis()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                                <button class="btn btn--outline btn--sm" onclick="shareAnalysis()">
+                                    <i class="fas fa-share"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="results-content">
+                            <div id="analysisOutput" class="analysis-output">
+                                <div class="placeholder-content">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <h4>Ready for Analysis</h4>
+                                    <p>Select your parameters and click "Run Analysis" to generate comprehensive insights from the research data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Templates -->
+                <div class="analysis-templates">
+                    <h3>Quick Analysis Templates</h3>
+                    <div class="template-grid">
+                        <button class="template-card" onclick="loadAnalysisTemplate('climate-economic')">
+                            <div class="template-icon">🌪️💰</div>
+                            <h4>Climate-Economic Impact</h4>
+                            <p>Correlation between climate risks and economic losses</p>
+                        </button>
+                        <button class="template-card" onclick="loadAnalysisTemplate('sdg-progress')">
+                            <div class="template-icon">🎯📈</div>
+                            <h4>SDG Progress Assessment</h4>
+                            <p>Comprehensive SDG achievement analysis</p>
+                        </button>
+                        <button class="template-card" onclick="loadAnalysisTemplate('gender-economics')">
+                            <div class="template-icon">👥💼</div>
+                            <h4>Gender & Economic Empowerment</h4>
+                            <p>Women's participation and economic impact analysis</p>
+                        </button>
+                        <button class="template-card" onclick="loadAnalysisTemplate('sustainability')">
+                            <div class="template-icon">🐟🌱</div>
+                            <h4>Fisheries Sustainability</h4>
+                            <p>Species processing rates and conservation status</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section id="export" class="content-section" aria-labelledby="export-heading">
+                <div class="section-header">
+                    <h2 id="export-heading">Data Export & Sharing</h2>
+                    <p>Download research data, generate reports, and share findings with stakeholders</p>
+                </div>
+
+                <div class="export-grid">
+                    <div class="export-options">
+                        <h3>Quick Export Options</h3>
+                        <div class="export-buttons">
+                            <button class="btn btn--primary btn--lg" onclick="exportAllData()">
+                                <i class="fas fa-database"></i>
+                                <div class="btn-content">
+                                    <span class="btn-title">Complete Dataset</span>
+                                    <span class="btn-subtitle">All research data in multiple formats</span>
+                                </div>
+                            </button>
+                            
+                            <button class="btn btn--outline btn--lg" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i>
+                                <div class="btn-content">
+                                    <span class="btn-title">Research Report</span>
+                                    <span class="btn-subtitle">Comprehensive PDF with visualizations</span>
+                                </div>
+                            </button>
+                            
+                            <button class="btn btn--outline btn--lg" onclick="exportCharts()">
+                                <i class="fas fa-chart-line"></i>
+                                <div class="btn-content">
+                                    <span class="btn-title">Chart Collection</span>
+                                    <span class="btn-subtitle">High-resolution visualization export</span>
+                                </div>
+                            </button>
+                            
+                            <button class="btn btn--outline btn--lg" onclick="generatePresentation()">
+                                <i class="fas fa-presentation"></i>
+                                <div class="btn-content">
+                                    <span class="btn-title">Presentation Slides</span>
+                                    <span class="btn-subtitle">PowerPoint with key findings</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="custom-export">
+                        <h3>Custom Export Builder</h3>
+                        <form class="export-form">
+                            <div class="form-group">
+                                <label class="form-label">Data Selection</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="export-checkbox" value="summaryStats" checked>
+                                        Summary Statistics
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="export-checkbox" value="incomeDistribution">
+                                        Income Distribution
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="export-checkbox" value="fishProcessing">
+                                        Fish Processing Data
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="export-checkbox" value="disasterVulnerability">
+                                        Disaster Vulnerability
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="export-checkbox" value="sdgFramework">
+                                        SDG Framework
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportFormat" class="form-label">Export Format</label>
+                                <select id="reportFormat" class="form-control">
+                                    <option value="json">JSON (Machine Readable)</option>
+                                    <option value="csv">CSV (Spreadsheet)</option>
+                                    <option value="excel">Excel Workbook</option>
+                                    <option value="pdf">PDF Report</option>
+                                    <option value="summary">Summary Report</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Include Visualizations</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="charts" checked>
+                                        All Charts
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="tables">
+                                        Data Tables
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" value="analysis">
+                                        Analysis Results
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn--primary" onclick="buildCustomReport()">
+                                <i class="fas fa-cog"></i> Build Custom Export
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Export History -->
+                <div class="export-history">
+                    <h3>Recent Exports</h3>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-info">
+                                <span class="history-name">Complete Dataset Export</span>
+                                <span class="history-date">September 2, 2025</span>
+                            </div>
+                            <div class="history-actions">
+                                <button class="btn btn--outline btn--sm">
+                                    <i class="fas fa-download"></i> Re-download
+                                </button>
+                            </div>
+                        </div>
+                        <!-- More history items would be added dynamically -->
+                    </div>
+                </div>
+
+                <!-- Sharing Options -->
+                <div class="sharing-section">
+                    <h3>Share Dashboard</h3>
+                    <div class="sharing-options">
+                        <button class="btn btn--outline" onclick="generateShareLink()">
+                            <i class="fas fa-link"></i> Generate Share Link
+                        </button>
+                        <button class="btn btn--outline" onclick="embedDashboard()">
+                            <i class="fas fa-code"></i> Embed Code
+                        </button>
+                        <button class="btn btn--outline" onclick="shareViaEmail()">
+                            <i class="fas fa-envelope"></i> Email Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-brand">
+                    <h4>Bangladesh SDG Dashboard</h4>
+                    <p>Research by Architect Md. Sohanujjaman Sohan</p>
+                    <p>ShapeSpire Organisation • Research Division</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#methodology">Methodology</a>
+                    <a href="#data-sources">Data Sources</a>
+                    <a href="#citations">Citations</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-actions">
+                <button class="btn btn--outline btn--sm" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button class="btn btn--outline btn--sm" onclick="saveSession()">
+                    <i class="fas fa-save"></i> Save Session
+                </button>
+                <button class="btn btn--outline btn--sm" onclick="reportIssue()">
+                    <i class="fas fa-bug"></i> Report Issue
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ShapeSpire Organisation. All rights reserved. | Research conducted independently without external funding.</p>
+            <p>Last updated: <span id="lastUpdateTime">September 2, 2025</span> | Data points: <span id="dataPointsCount">15,847</span></p>
+        </div>
+    </footer>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div id="keyboardShortcuts" class="shortcuts-help hidden">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcuts-grid">
+            <div class="shortcut-item">
+                <kbd>Ctrl/Cmd + 1</kbd>
+                <span>Dashboard</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl/Cmd + 2</kbd>
+                <span>Analytics</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl/Cmd + 3</kbd>
+                <span>Data Tables</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Ctrl/Cmd + F</kbd>
+                <span>Global Search</span>
+            </div>
+            <div class="shortcut-item">
+                <kbd>Esc</kbd>
+                <span>Close Modal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="enhanced-app.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+    </script>
+</body>
+</html>
